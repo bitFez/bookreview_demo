@@ -7,3 +7,8 @@ def home(request):
 
     context = {'books':books}
     return render(request, 'books/home.html', context)
+
+def book_detail(request, id):
+    book = Book.objects.filter(id=id).first()
+    context = {"book":book}
+    return render(request, 'books/book_detail.html', context)

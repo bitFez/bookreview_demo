@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+
+{% block content %}
+<main class="min-h-screen bg-base-200 px-4 py-8">
+  <div class="mx-auto max-w-4xl">
+
+    <section class="card overflow-hidden bg-base-100 shadow-xl">
+      <div class="h-40 bg-gradient-to-r from-primary to-secondary sm:h-56"></div>
+
+      <div class="px-5 pb-6 sm:px-8">
+        <div class="-mt-12 flex flex-wrap items-end justify-between gap-4">
+          <div class="avatar">
+            <div class="w-24 rounded-full ring-4 ring-base-100 sm:w-28">
+              {% if profile.avatar %}
+								<img src="{{ profile.avatar.url }}" alt="{{ user.get_full_name }}">
+              {% else %}
+                <img src="https://api.dicebear.com/10.x/notionists/svg" alt="{{ user.get_full_name }}" />  
+              {% endif %}
+            </div>
+          </div>
+
+          <a href="#" class="btn btn-outline btn-sm">
+            Edit profile
+          </a>
+        </div>
+
+        <div class="mt-4">
+          <h1 class="text-2xl font-bold sm:text-3xl">
+            {{ user.get_full_name|default:user.username }}
+          </h1>
+          <p class="mt-1 text-base-content/60">@{{ user.username }}</p>
+
+          {% if profile.bio %}
+            <p class="mt-4 max-w-2xl">{{ profile.bio }}</p>
+          {% else %}
+            <p class="mt-4 text-base-content/60">Add a short bio to tell people about yourself.</p>
+          {% endif %}
+
+          <div class="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm text-base-content/60">
+            {% if profile.location %}
+              <span>📍 {{ profile.location }}</span>
+            {% endif %}
+
+            <span>✉ {{ user.email }}</span>
+            <span>📅 Joined {{ user.date_joined|date:"F Y" }}</span>
+          </div>
+        </div>
+      </div>
+
+      <div role="tablist" class="tabs tabs-bordered px-5 sm:px-8">
+        <a role="tab" class="tab tab-active">Profile</a>
+        <a role="tab" class="tab">Posts</a>
+        <a role="tab" class="tab">About</a>
+      </div>
+
+      <div class="p-5 sm:p-8">
+        <h2 class="mb-4 text-lg font-semibold">About</h2>
+        <div class="rounded-box bg-base-200 p-4">
+          {% if profile.bio %}
+            <p>{{ profile.bio }}</p>
+          {% else %}
+            <p class="text-base-content/60">No bio added yet.</p>
+          {% endif %}
+        </div>
+      </div>
+    </section>
+
+  </div>
+</main>
+{% endblock %}

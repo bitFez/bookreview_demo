@@ -9,8 +9,10 @@
         <link rel="stylesheet" href="{% static 'css/style.css' %}">
     </head>
     <body class="bg-base-300">
-		    <!-- All of the content from all pages will go 
-					   between the block content tags below -->
-        {% block content %}{% endblock %}
+        <!-- All of the content from all pages will go 
+            between the block content tags below -->
+        <main class="mx-auto w-full max-w-6xl px-4 py-6">
+            {% block content %}{% endblock %}
+        </main>
     </body>
 </html>

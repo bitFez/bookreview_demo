@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+
+{% block title %}{{ book.title }} | Book Reviews{% endblock %}
+
+{% block content %}
+<div class="mx-auto max-w-6xl px-4 py-8">
+  <div class="grid gap-8 md:grid-cols-[220px_minmax(0,1fr)]">
+
+    <!-- Cover -->
+    <aside>
+      <figure class="mx-auto w-48 overflow-hidden rounded-box shadow-lg md:mx-0">
+        {% if book.cover_image %}
+          <img
+            src="{{ book.cover_image.url }}"
+            alt="Cover of {{ book.title }}"
+            class="aspect-[2/3] w-full object-cover"
+          />
+        {% else %}
+          <img
+            src="https://placehold.co/400x600?text=Book%20Cover"
+            alt="Placeholder cover for {{ book.title }}"
+            class="aspect-[2/3] w-full object-cover"
+          />
+        {% endif %}
+      </figure>
+    </aside>
+
+    <!-- Book information -->
+    <main>
+      <h1 class="text-3xl font-bold">{{ book.title }}</h1>
+
+      <p class="mt-1 text-base-content/70">
+        by <span class="font-medium">{{ book.author }}</span>
+      </p>
+
+      <div class="mt-4 flex flex-wrap items-center gap-2">
+        <div class="rating rating-sm" aria-label="Rating: {{ book.average_rating }} out of 5">
+          {% for star in "12345" %}
+            <input
+              type="radio"
+              class="mask mask-star-2 bg-orange-400"
+              disabled
+              {% if forloop.counter == book.average_rating|floatformat:"0" %}checked{% endif %}
+            />
+          {% endfor %}
+        </div>
+
+        {% if book.average_rating %}
+          <span class="font-semibold">{{ book.average_rating|floatformat:2 }}</span>
+        {% endif %}
+
+        {% if book.rating_count %}
+          <span class="text-sm text-base-content/60">
+            {{ book.rating_count }} ratings
+          </span>
+        {% endif %}
+      </div>
+
+      {% if book.description %}
+        <section class="mt-6">
+          <h2 class="mb-2 text-lg font-semibold">About this book</h2>
+          <p class="whitespace-pre-line leading-relaxed">{{ book.description }}</p>
+        </section>
+      {% endif %}
+
+      {% if book.genre %}
+        <section class="mt-6">
+          <h2 class="mb-2 text-sm font-semibold">Genre</h2>
+          <div class="flex flex-wrap gap-2">
+            <span class="badge badge-outline">{{ book.genre }}</span>
+          </div>
+        </section>
+      {% endif %}
+
+      <dl class="mt-6 grid grid-cols-1 gap-x-6 gap-y-2 text-sm sm:grid-cols-2">
+        {% if book.page_count %}
+          <div>
+            <dt class="inline font-semibold">Pages:</dt>
+            <dd class="inline">{{ book.page_count }}</dd>
+          </div>
+        {% endif %}
+      </dl>
+    </main>
+  </div>
+</div>
+{% endblock %}
