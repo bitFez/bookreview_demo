@@ -30,7 +30,12 @@
       <h1 class="text-3xl font-bold">{{ book.title }}</h1>
 
       <p class="mt-1 text-base-content/70">
-        by <span class="font-medium">{{ book.author }}</span>
+        by 
+        {% for author in book.author.all %}
+          <span class="badge badge-outline">{{ author.name }}</span>
+        {% empty %}
+          <span>No authors listed</span>
+        {% endfor %}
       </p>
 
       <div class="mt-4 flex flex-wrap items-center gap-2">
@@ -63,14 +68,18 @@
         </section>
       {% endif %}
 
-      {% if book.genre %}
-        <section class="mt-6">
-          <h2 class="mb-2 text-sm font-semibold">Genre</h2>
-          <div class="flex flex-wrap gap-2">
-            <span class="badge badge-outline">{{ book.genre }}</span>
-          </div>
-        </section>
-      {% endif %}
+      {% with genres=book.genre.all %}
+        {% if genres %}
+          <section class="mt-6">
+            <h2 class="mb-2 text-sm font-semibold">Genre</h2>
+            <div class="flex flex-wrap gap-2">
+              {% for genre in genres %}
+                <span class="badge badge-outline">{{ genre.name }}</span>
+              {% endfor %}
+            </div>
+          </section>
+        {% endif %}
+      {% endwith %}
 
       <dl class="mt-6 grid grid-cols-1 gap-x-6 gap-y-2 text-sm sm:grid-cols-2">
         {% if book.page_count %}
