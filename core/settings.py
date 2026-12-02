@@ -55,7 +55,7 @@ ROOT_URLCONF = 'core.urls'
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
-        'DIRS': [],
+        'DIRS': [str(BASE_DIR / "templates")],
         'APP_DIRS': True,
         'OPTIONS': {
             'context_processors': [
@@ -116,7 +116,14 @@ USE_TZ = True
 # https://docs.djangoproject.com/en/6.1/howto/static-files/
 
 STATIC_URL = 'static/'
+STATICFILES_DIRS = [ # <<-- these are for CSS, JS and images
+    BASE_DIR / "static",
+]
 
+STATIC_ROOT = BASE_DIR / "staticfiles" # <<-- This is only for collecting static files for deployment. 
+
+MEDIA_URL = '/media/'
+MEDIA_ROOT = BASE_DIR / 'media' # <<-- This is where user media content gets uploaded to
 
 # Email
 # https://docs.djangoproject.com/en/6.1/topics/email/#topic-email-configuration

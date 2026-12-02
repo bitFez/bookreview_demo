@@ -1,8 +1,33 @@
-<html lang="en">
-<head>
-    <title>My Book Reviews</title>
-</head>
-<body>
-    <h1>Welcome to my Book Reviews</h1>
-</body>
-</html>
+{% extends "base.html" %}
+{% block title %}My Book Reviews{% endblock %}
+
+{% block content %}
+    <h1 class="text-3xl font-bold mb-6">Welcome to my Book Reviews</h1>
+    
+    <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 2xl:grid-cols-5">
+        {% for book in books %}
+            <article class="card bg-base-100 shadow-sm">
+                <figure>
+                    <img
+                        src="https://placehold.co/200x300?text=Book%20Cover\nComing%20Soon"
+                        srcset="
+                        https://placehold.co/200x300?text=Book%20Cover\nComing%20Soon 200w,
+                        https://placehold.co/400x600?text=Book%20Cover\nComing%20Soon 400w
+                        "
+                        sizes="(min-width: 1536px) 20vw, (min-width: 1024px) 25vw, (min-width: 768px) 33vw, (min-width: 640px) 50vw, 100vw"
+                        alt="Placeholder Book Cover"
+                        class="h-72 w-full object-cover"
+                    />
+                    </figure>
+
+                    <div class="card-body">
+                        <h3 class="card-title">{{ book.title }}</h3>
+                        <p>{{ book.author }}</p>
+                        <p>{{ book.description|truncatechars:100 }}</p>
+                    </div>
+            </article>
+            {% empty %}
+                <p>No books to display yet.</p>
+        {% endfor %}
+    </div>
+{% endblock content %}

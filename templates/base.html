@@ -1,0 +1,18 @@
+{% load static %}
+<html>
+    <head>
+		    <!-- These load the CSS from daisyUI -->
+        <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
+        <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+        
+        <!-- This line loads our personal CSS file  -->
+        <link rel="stylesheet" href="{% static 'css/site.css' %}">
+    </head>
+    <body class="bg-base-300">
+		    <!-- All of the content from all pages will go 
+					   between the block content tags below -->
+        <main class="mx-auto w-full max-w-6xl px-4 py-6">
+            {% block content %}{% endblock %}
+        </main>
+    </body>
+</html>
