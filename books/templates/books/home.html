@@ -1,26 +1,12 @@
-{% extends "base.html" %}
-
-
-    {% block content %}
-        <main class="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8">
-            <h1 class="text-3xl font-bold">Welcome to the Bookstore</h1>
-            <p class="pb-8">Explore our collection of books and find your next great read!</p>
-            <div class="grid grid-cols-4 gap-4">
-            {% for book in books %}
-
-                <div class="card bg-base-100 shadow-sm">
-                    <figure>
-                        <img
-                        src=""
-                        alt="Book Cover" />
-                    </figure>
-                    <div class="card-body">
-                        <h2 class="card-title">{{ book.title }}</h2>
-                        <p>{{book.description}}</p>
-                        
-                    </div>
-                    </div>
+<html>
+		<head>
+		</head>
+		<body>
+				<h1>Lunch.py Book Reviews</h1>
+				<p>welcome to my blog all about things that interest me</p>
+		
+            {% for b in books %}
+                <p>{{ b.title }}</p>
             {% endfor %}
-            </div>
-        </main>
-    {% endblock %}
+        </body>
+</html>
